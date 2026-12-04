@@ -1,0 +1,5 @@
+# never push passwords / generated files
+ey-access.csv
+ci-*.sh
+log-*.txt
+*.env
