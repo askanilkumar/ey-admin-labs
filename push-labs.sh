@@ -39,6 +39,8 @@ else
   tar -xzf \$T/r.tgz -C \$D --strip-components=1 --skip-old-files
   tar -xzf \$T/r.tgz -C \$D --strip-components=1 --overwrite --wildcards \
     '*/_shared/*' '*/dashboard/*' '*/day*/*.html' '*/day*/labs/data/*' \
+    '*/day*/rag/*' '*/day*/pages/*' '*/day*/app.py' '*/day*/common.py' '*/.streamlit/*' \
+    '*/day*/mini_project/sample_docs/*' '*/day*/mini_project/chat_app.py' \
     '*/setup_check.py' '*/sync.py' '*/catchup.py' '*/requirements.txt' '*/README.md' 2>/dev/null || true
   for f in $FIX; do tar -xzf \$T/r.tgz -C \$D --strip-components=1 --overwrite --wildcards "*/\$f" || echo "FIX not found: \$f"; done
 fi
