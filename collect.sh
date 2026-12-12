@@ -65,7 +65,7 @@ for raw in sorted(glob.glob(f"{out}/*.raw")):
 now = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
 json.dump({"day": day, "collected_at": now, "people": people, "unreachable": off, "no_file": nofile},
           open(f"collected/class_day{day}.json", "w"))
-LV = ["L0", "L1", "L2", "L3", "L4", "L5"] + (["L6"] if day == 2 else [])
+LV = ["L0", "L1", "L2", "L3", "L4", "L5"] + (["L6"] if day == 2 else []) + (["L6", "L7"] if day == 3 else [])
 def row(p):
     labs = p.get("labs", {})
     cells = "".join("★" if labs.get(k, {}).get("stretch_pass") else "●" if labs.get(k, {}).get("basic_pass")
